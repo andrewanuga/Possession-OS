@@ -1,0 +1,16 @@
+{
+  "name": "possession",
+  "productName": "Possession",
+  "version": "0.1.0",
+  "description": "A consensual focus haunting: the more you drift, the more your PC gets possessed.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/engine.test.js"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  },
+  "author": "Possession contributors",
+  "license": "MIT"
+}
