@@ -1,0 +1,35 @@
+name: Release Windows installer
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npx electron-builder --win --publish never
+      - name: Attach installer to the GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.exe
+          generate_release_notes: true
+          body: |
+            Unsigned Windows build. Windows SmartScreen may warn you: choose "More info" then "Run anyway".
+            Press Ctrl+Alt+Shift+Q at any time to end a haunting.
+      - name: Keep the installer as a workflow artifact too
+        uses: actions/upload-artifact@v4
+        with:
+          name: possession-windows-installer
+          path: dist/*.exe
