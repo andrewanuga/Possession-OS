@@ -106,5 +106,26 @@ $('finish').onclick = () => window.possession.finish();
 $('feed').onclick = () => window.possession.feed(10);
 $('speed').onchange = (e) => window.possession.setSpeed(e.target.value);
 
-window.possession.onState(render);
+// Sound (FR-15): cues on level change. Muted by default in Gentle mode unless the user chose otherwise.
+let lastLevel = null;
+function isMuted(s) {
+  const saved = localStorage.getItem('possession.muted');
+  return saved === null ? !!(s.contract && s.contract.gentleMode) : saved === '1';
+}
+function handleSound(s) {
+  if (!s.armed) { lastLevel = null; return; }
+  if (lastLevel !== null) {
+    const cue = window.PossessionSound.soundFor(lastLevel, s.level, isMuted(s));
+    if (cue) window.PossessionSound.play(cue);
+  }
+  lastLevel = s.level;
+}
+$('mute').checked = localStorage.getItem('possession.muted') === '1';
+$('mute').onchange = (e) => localStorage.setItem('possession.muted', e.target.checked ? '1' : '0');
+$('summon').addEventListener('click', () => {
+  window.PossessionSound.unlock(); // user gesture so audio can start
+  if (localStorage.getItem('possession.muted') === null) $('mute').checked = $('gentle').checked;
+});
+
+window.possession.onState((s) => { render(s); handleSound(s); });
 window.possession.getState().then(render);

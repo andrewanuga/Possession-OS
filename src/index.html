@@ -141,6 +141,9 @@
       <label style="display:flex;gap:10px;align-items:center;color:var(--text);margin-top:16px">
         <input id="gentle" type="checkbox" style="width:auto"> <span><b>Gentle mode</b> <span style="color:var(--mute)">- no flashing or pulsing, fewer ghosts, softer tint. Recommended if you are sensitive to flashing lights.</span></span>
       </label>
+      <label style="display:flex;gap:10px;align-items:center;color:var(--text);margin-top:10px">
+        <input id="mute" type="checkbox" style="width:auto"> <span><b>Mute sound</b> <span style="color:var(--mute)">- synthesized whispers and chimes. Off by default in Gentle mode.</span></span>
+      </label>
       <button class="big" id="summon">Summon the spirit</button>
       <div class="promise"><b>You are always in control.</b> Possession only runs after you sign. Press <span id="kill">Ctrl+Alt+Shift+Q</span> at any time to end it instantly. It never deletes files, never hides, and only minimizes or politely closes your distractions.</div>
     </div>
@@ -169,6 +172,7 @@
     <div class="card"><h2>Haunting log</h2><div id="log"></div></div>
   </div>
 </div>
+<script src="sound.js"></script>
 <script src="dashboard.js"></script>
 </body>
 </html>
