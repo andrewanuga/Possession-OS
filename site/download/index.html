@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Possession for Windows — Let it in</title>
+<meta name="description" content="Download Possession Setup 0.1.0.exe for Windows 10 or 11, read the honest install steps, or run Possession from source.">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<div class="page-vignette" aria-hidden="true"></div>
+<div class="ambient-layer" aria-hidden="true">
+  <span class="spore violet" style="left:10%; top:22%; --dur:9s; --delay:-2s;"></span>
+  <span class="spore crimson" style="left:20%; top:68%; --dur:10.8s; --delay:-5s;"></span>
+  <span class="spore teal" style="left:78%; top:26%; --dur:9.6s; --delay:-1.5s;"></span>
+  <span class="spore gold" style="left:88%; top:60%; --dur:11.2s; --delay:-4s;"></span>
+
+  <svg class="ambient-ghost" style="left:6%; top:36%; --dur:24s; --delay:-5s;" viewBox="0 0 44 54" fill="none">
+    <path d="M22 4C11.5 4 5 12 5 23v24l5.5-4.5L16 47l6-4.5L28 47l5.5-4.5L39 47V23C39 12 32.5 4 22 4Z" fill="#8b5cf6"/>
+    <circle cx="16.5" cy="21" r="2.6" fill="#06050a"/>
+    <circle cx="27.5" cy="21" r="2.6" fill="#06050a"/>
+  </svg>
+  <svg class="ambient-ghost" style="right:6%; top:32%; --dur:25s; --delay:-12s;" viewBox="0 0 44 54" fill="none">
+    <path d="M22 4C11.5 4 5 12 5 23v24l5.5-4.5L16 47l6-4.5L28 47l5.5-4.5L39 47V23C39 12 32.5 4 22 4Z" fill="#f43f5e"/>
+    <circle cx="16.5" cy="21" r="2.6" fill="#06050a"/>
+    <circle cx="27.5" cy="21" r="2.6" fill="#06050a"/>
+  </svg>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16.5" fill="#12111a" stroke="rgba(139,92,246,0.45)"/>
+        <path d="M18 7C12.2 7 8.5 11.4 8.5 17.5V28l3.2-2.6 3.1 2.6 3.2-2.6 3.2 2.6 3.1-2.6L27.5 28V17.5C27.5 11.4 23.8 7 18 7Z" fill="url(#brandGradDl)"/>
+        <circle cx="14.7" cy="16.5" r="1.8" fill="#06050a"/>
+        <circle cx="21.3" cy="16.5" r="1.8" fill="#06050a"/>
+        <defs>
+          <linearGradient id="brandGradDl" x1="8.5" y1="7" x2="27.5" y2="28" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#a78bfa"/>
+            <stop offset="1" stop-color="#f43f5e"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span>Possession</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../#how">How it works</a>
+      <a href="../#ladder-section">The ladder</a>
+      <a href="../#demo">Playable demo</a>
+      <a href="../#control">Safety</a>
+      <a href="./" aria-current="page">Download</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="gentle-pill" id="gentleHeader" aria-pressed="false" title="Stop flashing, pulsing, and ambient animations">
+        <span class="gentle-dot" aria-hidden="true"></span>
+        <span>Gentle mode</span>
+      </button>
+      <a class="btn sm" href="../">Back to home</a>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" class="wrap">
+  <!-- 1 & 2. Headline + Big Download Button -->
+  <section class="hero-frame dl-hero" aria-labelledby="dl-title">
+    <svg class="hero-cobweb left" viewBox="0 0 120 120" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="1" fill="none">
+        <line x1="0" y1="0" x2="116" y2="14"/><line x1="0" y1="0" x2="102" y2="48"/>
+        <line x1="0" y1="0" x2="78" y2="82"/><line x1="0" y1="0" x2="44" y2="106"/><line x1="0" y1="0" x2="12" y2="116"/>
+        <path d="M28 4 Q24 14 18 20 Q11 26 3 28"/><path d="M56 7 Q48 24 37 38 Q22 50 6 56"/><path d="M86 10 Q74 36 58 59 Q34 78 9 86"/>
+      </g>
+    </svg>
+    <svg class="hero-cobweb right" viewBox="0 0 120 120" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="1" fill="none">
+        <line x1="0" y1="0" x2="116" y2="14"/><line x1="0" y1="0" x2="102" y2="48"/>
+        <line x1="0" y1="0" x2="78" y2="82"/><line x1="0" y1="0" x2="44" y2="106"/><line x1="0" y1="0" x2="12" y2="116"/>
+        <path d="M28 4 Q24 14 18 20 Q11 26 3 28"/><path d="M56 7 Q48 24 37 38 Q22 50 6 56"/><path d="M86 10 Q74 36 58 59 Q34 78 9 86"/>
+      </g>
+    </svg>
+
+    <svg class="hero-candle left" viewBox="0 0 36 68" aria-hidden="true">
+      <circle class="candle-halo" cx="18" cy="15" r="14" fill="#d4af37"/>
+      <g class="candle-flame">
+        <path d="M18 3 C14 10, 12 15, 18 22 C24 15, 22 10, 18 3 Z" fill="#f59e0b"/>
+        <path d="M18 8 C16 12, 15.5 15, 18 19 C20.5 15, 20 12, 18 8 Z" fill="#fef9c3"/>
+      </g>
+      <line x1="18" y1="21" x2="18" y2="25" stroke="#191824" stroke-width="1.4"/>
+      <rect x="11" y="25" width="14" height="38" rx="3" fill="#dcd5e8"/>
+      <path d="M11 27 Q14 34 13 40 Q14 43 15 35 Q18 31 20 38 Q22 45 23 36 L25 27 Z" fill="#f1eff7"/>
+    </svg>
+    <svg class="hero-candle right" viewBox="0 0 36 68" aria-hidden="true">
+      <circle class="candle-halo" cx="18" cy="15" r="14" fill="#f43f5e"/>
+      <g class="candle-flame">
+        <path d="M18 3 C14 10, 12 15, 18 22 C24 15, 22 10, 18 3 Z" fill="#fb7185"/>
+        <path d="M18 8 C16 12, 15.5 15, 18 19 C20.5 15, 20 12, 18 8 Z" fill="#ffe4e6"/>
+      </g>
+      <line x1="18" y1="21" x2="18" y2="25" stroke="#191824" stroke-width="1.4"/>
+      <rect x="11" y="25" width="14" height="38" rx="3" fill="#dcd5e8"/>
+      <path d="M11 27 Q14 34 13 40 Q14 43 15 35 Q18 31 20 38 Q22 45 23 36 L25 27 Z" fill="#f1eff7"/>
+    </svg>
+
+    <span class="eyebrow">Desktop Installer · Kiroween 2026</span>
+    <h1 id="dl-title">Let it <span class="crimson">in.</span></h1>
+    <p class="hero-tagline">Windows 10 or 11.</p>
+
+    <div class="dl-box">
+      <div class="cta-row">
+        <!-- Default relative link fallback; upgraded to GitHub Releases in script when REPO is set -->
+        <a class="btn primary lg" id="dlBtn" href="../downloads/Possession-Setup.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>
+          </svg>
+          <span>Download Possession Setup 0.1.0.exe</span>
+        </a>
+      </div>
+
+      <div class="meta-pills" aria-label="Installer details">
+        <span class="meta-pill">File: Possession Setup 0.1.0.exe</span>
+        <span class="meta-pill">Version: 0.1.0</span>
+        <span class="meta-pill">Size: ~78 MB</span>
+        <span class="meta-pill">Windows x64</span>
+      </div>
+
+      <div class="verify-note">
+        <strong>Verify before running:</strong> This hackathon build is unsigned (not code-signed with a paid certificate), so Windows SmartScreen will prompt before launching. Download only from the official GitHub Release (<span id="dlSourceLabel"><code>../downloads/Possession-Setup.exe</code></span>) or run directly from the public source below.
+
+        <!-- Shown automatically only when SHA256 constant is provided in script -->
+        <div class="sha-row" id="shaRow" hidden>
+          <span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-secondary);">SHA-256:</span>
+          <code id="shaValue"></code>
+          <button type="button" class="btn sm" id="copyShaBtn">Copy SHA-256</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Not a bootable OS (short, honest box) -->
+  <section class="block" aria-labelledby="honest-os-h">
+    <div class="callout-box honest-os">
+      <h2 id="honest-os-h" style="margin:0 0 6px;font-size:1.25rem;">Not a bootable operating system</h2>
+      <p>Possession is a desktop app that sits on top of Windows and takes over your windows. It is not a bootable operating system.</p>
+    </div>
+  </section>
+
+  <!-- 3. Install steps (numbered 1 to 5) -->
+  <section class="block" aria-labelledby="steps-h">
+    <div class="section-head">
+      <span class="section-kicker">Setup Ritual</span>
+      <h2 id="steps-h">Install steps</h2>
+      <p class="lead">From download to your first contract in under a minute.</p>
+    </div>
+
+    <ol class="steps-list">
+      <li>
+        <div>Download and double-click <code>Possession Setup 0.1.0.exe</code>.</div>
+      </li>
+      <li>
+        <div>Windows SmartScreen may say <strong>&ldquo;Windows protected your PC&rdquo;</strong> because this build is <strong>unsigned</strong>. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</div>
+      </li>
+      <li>
+        <div>Possession installs for your user account and starts in the tray (ghost icon).</div>
+      </li>
+      <li>
+        <div>Open it, write your goal, pick your distractions and allowed apps, press <strong>Summon the spirit</strong>.</div>
+      </li>
+      <li>
+        <div>To stop at any time: press <kbd>Ctrl+Alt+Shift+Q</kbd>, or use <strong>Disarm</strong> in the window or the tray. To remove it: <strong>Windows Settings</strong> &rarr; <strong>Apps</strong> &rarr; <strong>Possession</strong> &rarr; <strong>Uninstall</strong>.</div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 4, 7, 8. Requirements, Trust box, Gentle mode note -->
+  <section class="block" aria-labelledby="details-h">
+    <div class="section-head">
+      <span class="section-kicker">System, Privacy &amp; Accessibility</span>
+      <h2 id="details-h">Before you summon</h2>
+    </div>
+
+    <div class="info-grid">
+      <!-- 4. Requirements -->
+      <article class="callout-box">
+        <h3>Requirements</h3>
+        <p style="margin-bottom:10px;"><strong>Windows 10 or 11 (x64)</strong> for the takeover effects. Other systems are not supported.</p>
+        <p style="font-size:0.86rem;">Verified on single-display Windows: foreground window detection, minimize at level 6, polite single-window close at level 7, Focus Room shell at level 9, and Disarm. Multi-monitor setups, DPI scaling, notifications, and the global hotkey are not yet verified on every configuration.</p>
+      </article>
+
+      <!-- 7. Trust box -->
+      <article class="callout-box trust">
+        <h3>Trust &amp; privacy</h3>
+        <ul>
+          <li><strong>No network calls</strong> and <strong>no telemetry</strong>—nothing leaves your machine.</li>
+          <li><strong>Window titles are never saved to disk</strong> (kept briefly in memory only while armed).</li>
+          <li>Never deletes files, never force-kills processes, and never closes whole browsers.</li>
+          <li>Public source code, <strong>MIT licensed</strong>.</li>
+        </ul>
+      </article>
+
+      <!-- 8. Gentle mode note -->
+      <article class="callout-box gentle-box">
+        <h3>Gentle mode</h3>
+        <p><strong>Recommended if you are sensitive to flashing lights.</strong> Check <em>Gentle mode</em> on the contract screen before summoning to disable flicker flashes and splash pulses, lower ghost count, and soften screen tints. Possession also enables Gentle mode automatically when Windows reduced-motion settings are turned on.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. Run from source (collapsible) -->
+  <section class="block" aria-labelledby="source-h">
+    <h2 id="source-h" class="section-kicker" style="font-family:var(--font-mono);margin-bottom:10px;">Prefer Node.js &amp; Electron?</h2>
+    <details class="source-details">
+      <summary>Run from source instead (<code>npm install</code> then <code>npm start</code>)</summary>
+      <div class="source-body">
+        <p style="margin:0;">Clone the repository on Windows 10 or 11 with Node.js installed—no native C++ build tools required:</p>
+        <div class="cmd-block">
+          <pre id="srcCmd">npm install
+npm start</pre>
+          <button type="button" class="btn sm" id="copyCmdBtn">Copy commands</button>
+        </div>
+        <p class="note">Run unit tests anytime with <code>npm test</code>, or build the Windows NSIS installer locally with <code>npm run dist</code>.</p>
+      </div>
+    </details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>Possession · Built for Kiroween 2026 · MIT licensed</span>
+    <div class="footer-links">
+      <a href="../">Landing &amp; browser demo</a>
+      <a id="srcLink" href="https://github.com/andrewanuga/Possession-OS">Source on GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+'use strict';
+// ---- Set these before publishing ----
+const REPO = 'andrewanuga/Possession-OS';                  // "owner/repo" on GitHub; set to 'REPLACE_ME' to use FALLBACK_INSTALLER
+const FALLBACK_INSTALLER = '../downloads/Possession-Setup.exe'; // relative link used until a GitHub Release is live (or set FORCE_LOCAL_INSTALLER = true)
+const FORCE_LOCAL_INSTALLER = false;                       // set true to point directly to ../downloads/Possession-Setup.exe even when REPO is set
+const SHA256 = 'REPLACE_ME';                               // paste real SHA-256 hex digest here once computed; leave 'REPLACE_ME' until then
+// -------------------------------------
+
+const $ = (id) => document.getElementById(id);
+const reduceMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+function readSavedGentle() {
+  try {
+    const v = window.localStorage.getItem('possession_gentle');
+    if (v === '1') return true;
+    if (v === '0') return false;
+  } catch (_) {}
+  return null;
+}
+
+function saveGentle(val) {
+  try {
+    window.localStorage.setItem('possession_gentle', val ? '1' : '0');
+  } catch (_) {}
+}
+
+const savedGentle = readSavedGentle();
+let gentle = savedGentle !== null ? savedGentle : reduceMotion;
+
+function syncGentleUI() {
+  $('gentleHeader').setAttribute('aria-pressed', gentle ? 'true' : 'false');
+  document.documentElement.classList.toggle('gentle', gentle);
+}
+syncGentleUI();
+
+$('gentleHeader').addEventListener('click', () => {
+  gentle = !gentle;
+  saveGentle(gentle);
+  syncGentleUI();
+});
+
+// Wire installer link in order of preference: GitHub Releases when REPO is set, otherwise ../downloads/Possession-Setup.exe
+(function initDownloadLinks() {
+  const hasRepo = Boolean(REPO && REPO.indexOf('REPLACE_ME') === -1 && REPO !== 'owner/repo');
+  const releaseUrl = 'https://github.com/' + REPO + '/releases/latest';
+  const repoUrl = hasRepo ? 'https://github.com/' + REPO : '#';
+
+  $('srcLink').href = repoUrl;
+
+  if (hasRepo && !FORCE_LOCAL_INSTALLER) {
+    $('dlBtn').href = releaseUrl;
+    $('dlSourceLabel').textContent = 'github.com/' + REPO + '/releases/latest';
+  } else {
+    $('dlBtn').href = FALLBACK_INSTALLER;
+    $('dlSourceLabel').textContent = FALLBACK_INSTALLER;
+  }
+
+  // Only reveal SHA-256 box if a real checksum has been provided
+  if (SHA256 && SHA256.indexOf('REPLACE_ME') === -1 && SHA256.trim().length > 0) {
+    $('shaValue').textContent = SHA256.trim();
+    $('shaRow').hidden = false;
+  }
+})();
+
+function copyWithFeedback(btn, text, defaultLabel) {
+  if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied';
+    setTimeout(() => { btn.textContent = defaultLabel; }, 1800);
+  }).catch(() => {});
+}
+
+$('copyShaBtn').addEventListener('click', () => {
+  copyWithFeedback($('copyShaBtn'), $('shaValue').textContent || '', 'Copy SHA-256');
+});
+
+$('copyCmdBtn').addEventListener('click', () => {
+  copyWithFeedback($('copyCmdBtn'), 'npm install\nnpm start', 'Copy commands');
+});
+</script>
+</body>
+</html>
