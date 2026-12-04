@@ -90,6 +90,7 @@
   .step.on b { color: var(--text); }
   #log { white-space: pre-wrap; font: 12px/1.7 Consolas, monospace; color: var(--mute); max-height: 190px; overflow:auto; }
   .btns { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:18px; }
+  #sumGrid > div { text-align:center; padding:12px 6px; border:1px solid var(--line2); border-radius:12px; background:rgba(255,255,255,.02); }
 
   /* Gentle mode and reduced motion: nothing flies or floats, no transitions. */
   body.gentle .bat, body.gentle .spook { animation:none; display:none; }
@@ -115,6 +116,12 @@
     <h1>Pos<span>session</span></h1>
   </header>
   <p class="tag">Sign a contract. Drift, and your PC slowly gets haunted. Work, and the spirit retreats. <b>We are coming for your PC.</b></p>
+
+  <div id="summary" class="card hidden">
+    <h2>Last session</h2>
+    <div id="sumEnded" class="note" style="margin:0 0 10px"></div>
+    <div class="row" id="sumGrid"></div>
+  </div>
 
   <div id="setup">
     <div class="card">

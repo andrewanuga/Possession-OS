@@ -45,8 +45,33 @@ function secondsToClock(ms) {
   return `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, '0')}s`;
 }
 
+function fmtDur(sec) {
+  const m = Math.floor(sec / 60);
+  return m ? `${m}m ${String(Math.floor(sec % 60)).padStart(2, '0')}s` : `${Math.floor(sec)}s`;
+}
+
+function renderSummary(sum) {
+  $('summary').classList.toggle('hidden', !sum);
+  if (!sum) return;
+  $('sumEnded').textContent = `"${sum.goal}": ${sum.ended}`;
+  const cells = [
+    ['Distracted', fmtDur(sum.distractionSec)], ['Focused', fmtDur(sum.focusSec)],
+    ['Peak level', `${sum.peakLevel} / 10`], ['Exorcisms', String(sum.exorcisms)],
+    ['Tasks ticked', String(sum.tasksTicked)],
+  ];
+  $('sumGrid').innerHTML = '';
+  for (const [label, value] of cells) {
+    const d = document.createElement('div');
+    const v = document.createElement('div'); v.className = 'pct'; v.style.fontSize = '26px'; v.textContent = value;
+    const l = document.createElement('div'); l.className = 'note'; l.style.margin = '0'; l.textContent = label;
+    d.appendChild(v); d.appendChild(l);
+    $('sumGrid').appendChild(d);
+  }
+}
+
 function render(s) {
   fillForm(s);
+  renderSummary(s.armed ? null : s.summary);
   $('setup').classList.toggle('hidden', s.armed);
   $('live').classList.toggle('hidden', !s.armed);
   $('speed').value = String(s.speed);

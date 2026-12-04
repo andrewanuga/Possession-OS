@@ -36,6 +36,7 @@ const S = {
   log: [],
   endsAt: 0,
   splash: false,
+  summary: null, // end-of-session numbers (FR-14), in memory only
 };
 
 let dashboard = null;
@@ -69,6 +70,7 @@ function publicState() {
     log: S.log,
     endsAt: S.endsAt,
     splash: S.splash,
+    summary: S.summary,
     killSwitch: KILL_SWITCH.replace('CommandOrControl', 'Ctrl'),
     defaults: { banned: DEFAULT_BANNED, allowed: DEFAULT_ALLOWED },
   };
@@ -175,6 +177,7 @@ function summon(raw) {
   S.armed = true;
   S.cls = 'neutral';
   S.splash = false;
+  S.summary = null;
   S.endsAt = Date.now() + contract.durationMinutes * 60000;
   S.kiro = null;
   cooldown.clear();
@@ -189,6 +192,7 @@ function summon(raw) {
 function disarm(reason) {
   if (!S.armed) return;
   S.armed = false;
+  S.summary = { ...S.engine.summary(), goal: S.contract.goal, ended: reason || 'Disarmed' };
   stopLoops();
   destroyOverlays();
   hideRoom();
