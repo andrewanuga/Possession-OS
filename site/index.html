@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Possession — Drift, and your PC gets haunted</title>
+<meta name="description" content="We are coming to take over your PC. Sign a contract: drift and your Windows desktop gets haunted across 10 escalating levels; work and the spirit retreats.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<div class="page-vignette" aria-hidden="true"></div>
+<div class="ambient-layer" aria-hidden="true">
+  <span class="spore violet" style="left:8%; top:18%; --dur:8.5s; --delay:-1s;"></span>
+  <span class="spore crimson" style="left:16%; top:62%; --dur:10.5s; --delay:-4s;"></span>
+  <span class="spore teal" style="left:28%; top:34%; --dur:9.2s; --delay:-2.5s;"></span>
+  <span class="spore gold" style="left:74%; top:24%; --dur:11s; --delay:-6s;"></span>
+  <span class="spore violet" style="left:86%; top:52%; --dur:8.8s; --delay:-3s;"></span>
+  <span class="spore crimson" style="left:91%; top:78%; --dur:9.8s; --delay:-5s;"></span>
+
+  <svg class="ambient-ghost" style="left:5%; top:42%; --dur:23s; --delay:-3s;" viewBox="0 0 44 54" fill="none">
+    <path d="M22 4C11.5 4 5 12 5 23v24l5.5-4.5L16 47l6-4.5L28 47l5.5-4.5L39 47V23C39 12 32.5 4 22 4Z" fill="#8b5cf6"/>
+    <circle cx="16.5" cy="21" r="2.6" fill="#06050a"/>
+    <circle cx="27.5" cy="21" r="2.6" fill="#06050a"/>
+  </svg>
+  <svg class="ambient-ghost" style="right:6%; top:28%; --dur:26s; --delay:-11s;" viewBox="0 0 44 54" fill="none">
+    <path d="M22 4C11.5 4 5 12 5 23v24l5.5-4.5L16 47l6-4.5L28 47l5.5-4.5L39 47V23C39 12 32.5 4 22 4Z" fill="#f43f5e"/>
+    <circle cx="16.5" cy="21" r="2.6" fill="#06050a"/>
+    <circle cx="27.5" cy="21" r="2.6" fill="#06050a"/>
+  </svg>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-current="page">
+      <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="16.5" fill="#12111a" stroke="rgba(139,92,246,0.45)"/>
+        <path d="M18 7C12.2 7 8.5 11.4 8.5 17.5V28l3.2-2.6 3.1 2.6 3.2-2.6 3.2 2.6 3.1-2.6L27.5 28V17.5C27.5 11.4 23.8 7 18 7Z" fill="url(#brandGrad)"/>
+        <circle cx="14.7" cy="16.5" r="1.8" fill="#06050a"/>
+        <circle cx="21.3" cy="16.5" r="1.8" fill="#06050a"/>
+        <defs>
+          <linearGradient id="brandGrad" x1="8.5" y1="7" x2="27.5" y2="28" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#a78bfa"/>
+            <stop offset="1" stop-color="#f43f5e"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span>Possession</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#ladder-section">The ladder</a>
+      <a href="#demo">Playable demo</a>
+      <a href="#control">Safety</a>
+      <a href="download/">Download</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="gentle-pill" id="gentleHeader" aria-pressed="false" title="Stop flashing, pulsing, and ambient animations">
+        <span class="gentle-dot" aria-hidden="true"></span>
+        <span>Gentle mode</span>
+      </button>
+      <a class="btn primary sm" href="download/">Download</a>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" class="wrap">
+  <!-- 1. Hero -->
+  <section class="hero-frame" aria-labelledby="hero-title">
+    <svg class="hero-cobweb left" viewBox="0 0 120 120" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="1" fill="none">
+        <line x1="0" y1="0" x2="116" y2="14"/><line x1="0" y1="0" x2="102" y2="48"/>
+        <line x1="0" y1="0" x2="78" y2="82"/><line x1="0" y1="0" x2="44" y2="106"/><line x1="0" y1="0" x2="12" y2="116"/>
+        <path d="M28 4 Q24 14 18 20 Q11 26 3 28"/><path d="M56 7 Q48 24 37 38 Q22 50 6 56"/><path d="M86 10 Q74 36 58 59 Q34 78 9 86"/>
+      </g>
+    </svg>
+    <svg class="hero-cobweb right" viewBox="0 0 120 120" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="1" fill="none">
+        <line x1="0" y1="0" x2="116" y2="14"/><line x1="0" y1="0" x2="102" y2="48"/>
+        <line x1="0" y1="0" x2="78" y2="82"/><line x1="0" y1="0" x2="44" y2="106"/><line x1="0" y1="0" x2="12" y2="116"/>
+        <path d="M28 4 Q24 14 18 20 Q11 26 3 28"/><path d="M56 7 Q48 24 37 38 Q22 50 6 56"/><path d="M86 10 Q74 36 58 59 Q34 78 9 86"/>
+      </g>
+    </svg>
+
+    <div class="hero-watermark" aria-hidden="true">Possession</div>
+
+    <svg class="hero-candle left" viewBox="0 0 36 68" aria-hidden="true">
+      <circle class="candle-halo" cx="18" cy="15" r="14" fill="#d4af37"/>
+      <g class="candle-flame">
+        <path d="M18 3 C14 10, 12 15, 18 22 C24 15, 22 10, 18 3 Z" fill="#f59e0b"/>
+        <path d="M18 8 C16 12, 15.5 15, 18 19 C20.5 15, 20 12, 18 8 Z" fill="#fef9c3"/>
+      </g>
+      <line x1="18" y1="21" x2="18" y2="25" stroke="#191824" stroke-width="1.4"/>
+      <rect x="11" y="25" width="14" height="38" rx="3" fill="#dcd5e8"/>
+      <path d="M11 27 Q14 34 13 40 Q14 43 15 35 Q18 31 20 38 Q22 45 23 36 L25 27 Z" fill="#f1eff7"/>
+    </svg>
+    <svg class="hero-candle right" viewBox="0 0 36 68" aria-hidden="true">
+      <circle class="candle-halo" cx="18" cy="15" r="14" fill="#f43f5e"/>
+      <g class="candle-flame">
+        <path d="M18 3 C14 10, 12 15, 18 22 C24 15, 22 10, 18 3 Z" fill="#fb7185"/>
+        <path d="M18 8 C16 12, 15.5 15, 18 19 C20.5 15, 20 12, 18 8 Z" fill="#ffe4e6"/>
+      </g>
+      <line x1="18" y1="21" x2="18" y2="25" stroke="#191824" stroke-width="1.4"/>
+      <rect x="11" y="25" width="14" height="38" rx="3" fill="#dcd5e8"/>
+      <path d="M11 27 Q14 34 13 40 Q14 43 15 35 Q18 31 20 38 Q22 45 23 36 L25 27 Z" fill="#f1eff7"/>
+    </svg>
+
+    <span class="eyebrow">Consensual Focus Haunting · Windows 10 / 11</span>
+    <h1 id="hero-title">Pos<span class="crimson">session</span></h1>
+    <p class="hero-tagline">Drift, and your PC gets haunted. Work, and the spirit retreats.</p>
+    <p class="hero-threat">We are coming to take over your PC.</p>
+
+    <div class="cta-row">
+      <a class="btn primary lg" href="download/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>
+        </svg>
+        <span>Download for Windows</span>
+      </a>
+      <a class="btn lg" href="#demo">Try the demo</a>
+    </div>
+
+    <p class="hero-meta">Dormant until you sign · Kill switch <kbd>Ctrl+Alt+Shift+Q</kbd> · Local &amp; MIT licensed</p>
+  </section>
+
+  <!-- 2. How it works (3 steps) -->
+  <section id="how" class="block" aria-labelledby="how-h">
+    <div class="section-head">
+      <span class="section-kicker">The Ritual</span>
+      <h2 id="how-h">How it works</h2>
+      <p class="lead">Other blockers nag you or build a brick wall you immediately uninstall. Possession gives you an escalating, playful consequence that you invited in yourself.</p>
+    </div>
+
+    <div class="card-grid-3">
+      <article class="crypt-card">
+        <span class="step-num">01</span>
+        <h3>Sign the contract</h3>
+        <p>Write your goal, choose your session length, list what counts as a distraction, and name the apps that count as real work. Nothing runs until you press <strong>Summon the spirit</strong>.</p>
+      </article>
+      <article class="crypt-card">
+        <span class="step-num">02</span>
+        <h3>Drift and it escalates</h3>
+        <p>Linger on distracting windows and your possession meter climbs from 0% to 100%—starting with whispers and cold tints, then shoving distractions out of your way.</p>
+      </article>
+      <article class="crypt-card">
+        <span class="step-num">03</span>
+        <h3>Work and it retreats</h3>
+        <p>Focus in your allowed apps and the meter drains on its own. Point it at a Kiro spec's <code>tasks.md</code> and every task you tick pushes the demon back 8%.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3. The ladder (10-level visual staircase) -->
+  <section id="ladder-section" class="block" aria-labelledby="ladder-h">
+    <div class="section-head">
+      <span class="section-kicker">Escalation</span>
+      <h2 id="ladder-h">The 10-step possession ladder</h2>
+      <p class="lead">Warnings come long before consequences. Each 10% step turns the screws a little tighter—click any step to preview it in the simulator below.</p>
+    </div>
+
+    <div class="staircase" role="list">
+      <div class="stair-row" role="listitem" style="--step:0">
+        <span class="stair-pct">10%</span>
+        <span class="stair-name">Whispers</span>
+        <span class="stair-desc">A quiet notification whisper reminds you what you promised to build.</span>
+        <button type="button" class="stair-try" data-jump="10">Preview</button>
+      </div>
+      <div class="stair-row" role="listitem" style="--step:1">
+        <span class="stair-pct">20%</span>
+        <span class="stair-name">Chill</span>
+        <span class="stair-desc">A cold spectral tint settles across your screen.</span>
+        <button type="button" class="stair-try" data-jump="20">Preview</button>
+      </div>
+      <div class="stair-row" role="listitem" style="--step:2">
+        <span class="stair-pct">30%</span>
+        <span class="stair-name">Flicker</span>
+        <span class="stair-desc">Subtle screen flickers and slow drifting ghosts cross your desktop.</span>
+        <button type="button" class="stair-try" data-jump="30">Preview</button>
+      </div>
+      <div class="stair-row mid" role="listitem" style="--step:3">
+        <span class="stair-pct">40%</span>
+        <span class="stair-name">Poltergeist</span>
+        <span class="stair-desc">A dark vignette closes in from the edges of your monitor.</span>
+        <button type="button" class="stair-try" data-jump="40">Preview</button>
+      </div>
+      <div class="stair-row mid" role="listitem" style="--step:4">
+        <span class="stair-pct">50%</span>
+        <span class="stair-name">Haunting</span>
+        <span class="stair-desc">Fractured cracks spread across the edges of the glass.</span>
+        <button type="button" class="stair-try" data-jump="50">Preview</button>
+      </div>
+      <div class="stair-row mid" role="listitem" style="--step:5">
+        <span class="stair-pct">60%</span>
+        <span class="stair-name">Shove</span>
+        <span class="stair-desc">Distracting windows are minimized out of sight.</span>
+        <button type="button" class="stair-try" data-jump="60">Preview</button>
+      </div>
+      <div class="stair-row severe" role="listitem" style="--step:6">
+        <span class="stair-pct">70%</span>
+        <span class="stair-name">Curse</span>
+        <span class="stair-desc">Desktop distractions are politely asked to close (whole browsers are never closed, only minimized).</span>
+        <button type="button" class="stair-try" data-jump="70">Preview</button>
+      </div>
+      <div class="stair-row severe" role="listitem" style="--step:7">
+        <span class="stair-pct">80%</span>
+        <span class="stair-name">Lockdown</span>
+        <span class="stair-desc">Final warning threshold—only your allowed work apps are safe from takeover.</span>
+        <button type="button" class="stair-try" data-jump="80">Preview</button>
+      </div>
+      <div class="stair-row severe" role="listitem" style="--step:8">
+        <span class="stair-pct">90%</span>
+        <span class="stair-name">Possession</span>
+        <span class="stair-desc">Non-allowed windows are minimized; only allowed apps survive alongside the full-screen Focus Room shell.</span>
+        <button type="button" class="stair-try" data-jump="90">Preview</button>
+      </div>
+      <div class="stair-row severe" role="listitem" style="--step:9">
+        <span class="stair-pct">100%</span>
+        <span class="stair-name">Full Possession</span>
+        <span class="stair-desc">Full-screen takeover splash fires for 5 seconds, then the Focus Room holds court until you work or exorcise it.</span>
+        <button type="button" class="stair-try" data-jump="100">Preview</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Playable demo -->
+  <section id="demo" class="block" aria-labelledby="demo-h">
+    <div class="section-head">
+      <span class="section-kicker">Interactive Simulation</span>
+      <h2 id="demo-h">Play with the ladder</h2>
+      <p class="lead">This is a browser simulation of what the Windows app does to your screen as your possession climbs from 0 to 100%. Drag the slider, press play, or feed the ghost.</p>
+    </div>
+
+    <div class="stage">
+      <div class="desk" id="desk" role="region" aria-label="Simulated haunted Windows desktop">
+        <div class="win w-work" id="wWork">
+          <div class="bar">main.dart - Visual Studio Code</div>
+          <div class="body">void main() {<br>&nbsp;&nbsp;runApp(const MyApp());<br>}<br>// finish the auth screen</div>
+        </div>
+        <div class="win w-vlc" id="wVlc">
+          <div class="bar">VLC media player - movie.mkv</div>
+          <div class="body">&#9654; 00:42:17 / 02:11:09</div>
+        </div>
+        <div class="win w-note" id="wNote">
+          <div class="bar">Notepad - groceries.txt</div>
+          <div class="body">rice, beans, garri</div>
+        </div>
+        <div class="win w-yt" id="wYt">
+          <div class="bar">funny cat compilation - YouTube - Chrome</div>
+          <div class="vid" aria-hidden="true">&#9654;</div>
+          <div class="body">Up next: 14 more videos</div>
+        </div>
+
+        <div class="taskbar">
+          <span class="tb" id="tbWork">VS Code</span>
+          <span class="tb" id="tbYt">Chrome</span>
+          <span class="tb" id="tbVlc">VLC</span>
+          <span class="tb" id="tbNote">Notepad</span>
+        </div>
+
+        <div class="fx tintfx" id="tintfx"></div>
+        <div class="fx vigfx" id="vigfx"></div>
+        <svg class="cracks" id="cracks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <g stroke="#06050a" stroke-width=".45" fill="none" stroke-linecap="round">
+            <polyline points="0,8 6,10 9,16 15,18 17,25"/><polyline points="0,60 5,58 8,64 14,63"/>
+            <polyline points="100,12 94,15 92,22 86,24 85,31"/><polyline points="100,70 95,72 93,79 88,80"/>
+            <polyline points="30,0 32,5 29,9 33,14"/><polyline points="72,100 70,95 74,91 71,86"/>
+          </g>
+        </svg>
+        <div class="ghostlayer" id="ghosts" aria-hidden="true"></div>
+        <div class="fx flash" id="flash"></div>
+
+        <div class="room" id="room">
+          <h4>FOCUS ROOM</h4>
+          <div>Goal: finish the auth screen</div>
+          <div class="meter"><i id="roomFill" style="width:0"></i></div>
+          <div id="roomTxt"></div>
+          <div style="margin-top:4px;color:#5eead4">Allowed: kiro, code, terminal, docs</div>
+        </div>
+
+        <div class="badge" id="badge">0% Dormant</div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <div class="splash" id="splash" aria-hidden="true">FULL POSSESSION</div>
+        <div class="disarmed" id="disarmed">Kill switch pressed. You are free.</div>
+      </div>
+
+      <div class="panel">
+        <div class="controls">
+          <label class="rng" for="slider">
+            <span>Possession: <b id="pv">0%</b> <span id="lvlName">(Dormant)</span></span>
+            <input id="slider" type="range" min="0" max="100" step="1" value="0" aria-label="Possession percentage">
+          </label>
+          <button type="button" class="btn sm" id="feed">Feed the ghost +10%</button>
+          <button type="button" class="btn primary sm" id="play">&#9654; Play the haunting</button>
+          <button type="button" class="btn sm" id="exo">Exorcise</button>
+          <button type="button" class="btn sm" id="kill">Kill switch</button>
+        </div>
+
+        <label class="opt" for="gentle">
+          <input type="checkbox" id="gentle">
+          <span>Gentle mode (no flashing or pulsing, fewer ghosts, stops all animations)</span>
+        </label>
+
+        <div class="ladder-btns" id="ladder"></div>
+        <p class="note">In the real Windows app, the percentage rises automatically while your foreground window matches a distraction, and falls while you work.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. You are always in control -->
+  <section id="control" class="block" aria-labelledby="control-h">
+    <div class="section-head">
+      <span class="section-kicker">Safety &amp; Consent</span>
+      <h2 id="control-h">You are always in control</h2>
+      <p class="lead">Possession is a focus ritual you opt into—never malware, spyware, or a trap.</p>
+    </div>
+
+    <div class="card-grid-3">
+      <article class="crypt-card">
+        <h3>You opt in by signing</h3>
+        <p>Possession launches completely dormant. No overlays appear and no windows are touched until you write and sign your contract.</p>
+      </article>
+      <article class="crypt-card">
+        <h3>Instant kill switch</h3>
+        <p>Press <kbd>Ctrl+Alt+Shift+Q</kbd>, click the Disarm button in the app, or choose Disarm from the system tray ghost icon to end everything immediately at any level.</p>
+      </article>
+      <article class="crypt-card">
+        <h3>Exorcism for early exit</h3>
+        <p>Need to step away at 90%? Perform an exorcism: type an honest reason (30+ characters) and wait 60 seconds to drop possession back to 30%.</p>
+      </article>
+      <article class="crypt-card">
+        <h3>Never destructive</h3>
+        <p>It never deletes or edits files, never hides itself, never persists after you quit, never force-kills processes, and never closes whole browsers.</p>
+      </article>
+      <article class="crypt-card">
+        <h3>Everything stays on your PC</h3>
+        <p>Zero network calls, zero accounts, zero telemetry, zero screenshots. It checks only the active window title and app name in memory and never saves titles to disk.</p>
+      </article>
+      <article class="crypt-card">
+        <h3>Built with Kiro, talks to Kiro</h3>
+        <p>Point Possession at your spec's <code>tasks.md</code>. Every task you check off pushes the spirit back 8%, and finishing all tasks completes your contract automatically.</p>
+      </article>
+    </div>
+
+    <div class="truth-strip">
+      <strong>Honest status (Windows 10/11):</strong> Possession is a desktop app that sits on top of Windows—not a bootable OS. Verified live on single-display Windows: foreground window detection, minimize at 60%, polite single-window close at 70%, Focus Room shell at 90%, and Disarm. Multi-monitor layouts, DPI scaling, system notifications, and the global hotkey are not yet verified across every setup.
+    </div>
+  </section>
+
+  <!-- 6. Video slot -->
+  <section id="video" class="block" aria-labelledby="video-h">
+    <div class="section-head">
+      <span class="section-kicker">See It Live</span>
+      <h2 id="video-h">Demo video</h2>
+      <p class="lead">Watch Possession escalate through the ladder on Windows and retreat as tasks get shipped.</p>
+    </div>
+    <div id="videoBox" class="video-placeholder">
+      <strong>Demo video coming soon</strong>
+      <span>Set <code>YOUTUBE_ID</code> in <code>site/index.html</code> once the walkthrough is uploaded.</span>
+    </div>
+  </section>
+
+  <!-- 7. Closing CTA -->
+  <section class="closing-cta" aria-labelledby="cta-h">
+    <h2 id="cta-h">Let it in.</h2>
+    <p>Sign a contract, summon the spirit, and get your work done before your desktop belongs to us.</p>
+    <div class="cta-row">
+      <a class="btn primary lg" href="download/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>
+        </svg>
+        <span>Download for Windows</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- 8. Footer -->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>Possession · Built for Kiroween 2026 · MIT licensed</span>
+    <div class="footer-links">
+      <a href="download/">Download for Windows</a>
+      <a id="srcLink" href="https://github.com/andrewanuga/Possession-OS">Source on GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+'use strict';
+// ---- Set these two before publishing ----
+const REPO = 'andrewanuga/Possession-OS';   // "owner/repo" on GitHub
+const YOUTUBE_ID = 'REPLACE_ME';            // the id after v= in your YouTube demo link
+// -----------------------------------------
+
+const NAMES = ['Dormant','Whispers','Chill','Flicker','Poltergeist','Haunting','Shove','Curse','Lockdown','Possession','Full Possession'];
+const NOTES = ['','Notification whisper','Cold screen tint','Flicker and ghosts','Vignette closes in','Cracks appear','Distractions minimized','Desktop distractions politely closed','Only allowed apps survive','Focus Room shell opens','Full-screen possession'];
+const WHISPERS = ['','Psst... that tab again?','It is getting cold in here.','Did the screen just flicker?','Your windows do not feel like yours anymore.','Something is watching your cursor.','Back to work. Now.','This place is cursed. Leave it.','Only the work remains.','You are almost mine.','FULL POSSESSION'];
+const $ = (id) => document.getElementById(id);
+const reduceMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+function readSavedGentle() {
+  try {
+    const v = window.localStorage.getItem('possession_gentle');
+    if (v === '1') return true;
+    if (v === '0') return false;
+  } catch (_) {}
+  return null;
+}
+
+function saveGentle(val) {
+  try {
+    window.localStorage.setItem('possession_gentle', val ? '1' : '0');
+  } catch (_) {}
+}
+
+let p = 0, level = 0, playTimer = null, ghostTimer = null, flickerTimer = null, toastT = null, splashT = null, killT = null;
+const savedGentle = readSavedGentle();
+let gentle = savedGentle !== null ? savedGentle : reduceMotion;
+
+function syncGentleUI() {
+  $('gentle').checked = gentle;
+  $('gentleHeader').setAttribute('aria-pressed', gentle ? 'true' : 'false');
+  document.documentElement.classList.toggle('gentle', gentle);
+}
+syncGentleUI();
+
+// Wire GitHub source link and optional YouTube embed (never touch download/ links)
+(function initExternalSlots() {
+  const hasRepo = REPO && REPO.indexOf('REPLACE_ME') === -1 && REPO !== 'owner/repo';
+  $('srcLink').href = hasRepo ? 'https://github.com/' + REPO : '#';
+
+  if (YOUTUBE_ID && YOUTUBE_ID.indexOf('REPLACE_ME') === -1) {
+    const f = document.createElement('iframe');
+    f.className = 'video-embed';
+    f.title = 'Possession demo video';
+    f.allowFullscreen = true;
+    f.src = 'https://www.youtube.com/embed/' + encodeURIComponent(YOUTUBE_ID);
+    $('videoBox').replaceWith(f);
+  }
+})();
+
+// Build 10 clickable step buttons in simulation panel
+NAMES.slice(1).forEach((name, i) => {
+  const b = document.createElement('button');
+  b.className = 'step-btn';
+  b.id = 'st' + (i + 1);
+  b.type = 'button';
+  const strong = document.createElement('b');
+  strong.textContent = ((i + 1) * 10) + '% ' + name;
+  b.appendChild(strong);
+  b.appendChild(document.createTextNode(NOTES[i + 1]));
+  b.addEventListener('click', () => { stopPlay(); setP((i + 1) * 10); });
+  $('ladder').appendChild(b);
+});
+
+// Wire staircase "Preview" buttons to jump to #demo at that percentage
+document.querySelectorAll('[data-jump]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    stopPlay();
+    setP(Number(btn.getAttribute('data-jump')) || 0);
+    const demoEl = $('demo');
+    if (demoEl) demoEl.scrollIntoView({ behavior: (gentle || reduceMotion) ? 'auto' : 'smooth' });
+  });
+});
+
+function toast(text) {
+  if (!text) return;
+  const t = $('toast');
+  t.textContent = text;
+  t.classList.add('on');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('on'), 3200);
+}
+
+function createGhostSvg(crimson) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 44 54');
+  svg.setAttribute('class', 'ghost');
+  svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', 'M22 4C11.5 4 5 12 5 23v24l5.5-4.5L16 47l6-4.5L28 47l5.5-4.5L39 47V23C39 12 32.5 4 22 4Z');
+  path.setAttribute('fill', crimson ? '#fda4af' : '#ddd6fe');
+  svg.appendChild(path);
+  [16.5, 27.5].forEach((cx) => {
+    const eye = document.createElementNS(ns, 'circle');
+    eye.setAttribute('cx', String(cx));
+    eye.setAttribute('cy', '21');
+    eye.setAttribute('r', '2.7');
+    eye.setAttribute('fill', '#06050a');
+    svg.appendChild(eye);
+  });
+  return svg;
+}
+
+function spawnGhost() {
+  if (document.hidden) return;
+  const g = createGhostSvg(Math.random() < 0.25);
+  g.style.left = (Math.random() * 86) + '%';
+  g.style.top = (Math.random() * 72) + '%';
+  g.style.setProperty('--dx', ((Math.random() - 0.5) * 40) + '%');
+  g.style.setProperty('--dy', (-10 - Math.random() * 25) + '%');
+  g.style.setProperty('--r', ((Math.random() - 0.5) * 46) + 'deg');
+  g.style.animationDuration = (gentle ? 12 : 6 + Math.random() * 5) + 's';
+  $('ghosts').appendChild(g);
+  setTimeout(() => g.remove(), gentle ? 5000 : 12000);
+}
+
+function restartTimers() {
+  clearInterval(ghostTimer);
+  clearTimeout(flickerTimer);
+  $('flash').style.opacity = '0';
+  if (level >= 3) {
+    ghostTimer = setInterval(spawnGhost, Math.max(700, 4200 - level * 360) * (gentle ? 3 : 1));
+  }
+  if (level >= 3 && !gentle && !reduceMotion) {
+    scheduleFlicker();
+  }
+}
+
+// Well below 3 flashes/sec: fires at most once every 2.5s - 11.5s, and never in Gentle / reduced-motion mode
+function scheduleFlicker() {
+  flickerTimer = setTimeout(() => {
+    if (gentle || reduceMotion) return;
+    const f = $('flash');
+    f.style.transition = 'none';
+    f.style.opacity = String(0.12 + (level / 10) * 0.36);
+    setTimeout(() => {
+      f.style.transition = 'opacity .25s';
+      f.style.opacity = '0';
+    }, 70);
+    scheduleFlicker();
+  }, 2500 + Math.random() * Math.max(1500, 9000 - level * 800));
+}
+
+function render() {
+  const newLevel = Math.min(10, Math.floor(p / 10));
+  const up = newLevel > level;
+  const changed = newLevel !== level;
+  level = newLevel;
+
+  const t = Math.max(0, (level - 1) / 9);
+  const strength = gentle ? 0.5 : 1;
+  const r = Math.round(24 + t * 145);
+  const g = Math.round(32 - t * 24);
+  const b = Math.round(120 - t * 65);
+  const a = level >= 2 ? (0.08 + t * 0.32) * strength : 0;
+
+  const desk = $('desk');
+  desk.style.setProperty('--tint', r + ',' + g + ',' + b + ',' + a);
+  desk.style.setProperty('--vig', level >= 4 ? String(t * strength) : '0');
+
+  $('cracks').classList.toggle('on', level >= 5);
+  $('wYt').classList.toggle('min', level >= 6);
+  $('tbYt').classList.toggle('off', level >= 6);
+  $('wVlc').classList.toggle('gone', level >= 7);
+  $('tbVlc').classList.toggle('off', level >= 7);
+  $('wNote').classList.toggle('min', level >= 9);
+  $('tbNote').classList.toggle('off', level >= 9);
+  $('room').classList.toggle('on', level >= 9);
+  $('roomFill').style.width = p + '%';
+  $('roomTxt').textContent = Math.round(p) + '% ' + NAMES[level];
+  $('badge').textContent = Math.round(p) + '% ' + NAMES[level];
+  $('pv').textContent = Math.round(p) + '%';
+  $('lvlName').textContent = '(' + NAMES[level] + ')';
+  $('slider').value = String(Math.round(p));
+
+  for (let i = 1; i <= 10; i++) {
+    $('st' + i).classList.toggle('on', level >= i);
+  }
+
+  if (changed) {
+    if (up) toast(WHISPERS[level]);
+    restartTimers();
+    if (level === 10 && up) {
+      $('splash').classList.add('on');
+      clearTimeout(splashT);
+      splashT = setTimeout(() => $('splash').classList.remove('on'), gentle ? 2400 : 3400);
+    } else if (level < 10) {
+      $('splash').classList.remove('on');
+    }
+  }
+}
+
+function setP(v) {
+  p = Math.max(0, Math.min(100, v));
+  render();
+}
+
+function stopPlay() {
+  clearInterval(playTimer);
+  playTimer = null;
+  $('play').innerHTML = '&#9654; Play the haunting';
+}
+
+function setGentle(nextVal) {
+  gentle = Boolean(nextVal);
+  saveGentle(gentle);
+  syncGentleUI();
+  restartTimers();
+  render();
+}
+
+$('slider').addEventListener('input', (e) => { stopPlay(); setP(Number(e.target.value)); });
+$('feed').addEventListener('click', () => { stopPlay(); setP(Math.min(100, p + 10)); });
+$('exo').addEventListener('click', () => { stopPlay(); setP(Math.min(p, 30)); toast('The exorcism is complete.'); });
+$('kill').addEventListener('click', () => {
+  stopPlay();
+  setP(0);
+  $('ghosts').innerHTML = '';
+  $('disarmed').classList.add('on');
+  clearTimeout(killT);
+  killT = setTimeout(() => $('disarmed').classList.remove('on'), 2200);
+});
+$('play').addEventListener('click', () => {
+  if (playTimer) { stopPlay(); return; }
+  if (p >= 100) setP(0);
+  $('play').innerHTML = '&#10074;&#10074; Pause';
+  playTimer = setInterval(() => {
+    if (p >= 100) { stopPlay(); return; }
+    setP(p + 0.5);
+  }, 100);
+});
+$('gentle').addEventListener('change', (e) => setGentle(e.target.checked));
+$('gentleHeader').addEventListener('click', () => setGentle(!gentle));
+
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopPlay(); });
+render();
+</script>
+</body>
+</html>
