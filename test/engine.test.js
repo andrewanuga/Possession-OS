@@ -92,3 +92,32 @@ test('parseTasks counts Kiro checkboxes', () => {
   assert.deepStrictEqual(parseTasks(md), { done: 3, total: 5 });
   assert.deepStrictEqual(parseTasks(''), { done: 0, total: 0 });
 });
+
+test('summary counts time per class, peak level, exorcisms and ticked tasks (FR-14)', () => {
+  const p = new Possession({ rampMinutes: 10 });
+  for (let i = 0; i < 120; i++) p.tick(1, 'distraction'); // 20% at 1x
+  for (let i = 0; i < 30; i++) p.tick(1, 'focus');
+  for (let i = 0; i < 10; i++) p.tick(1, 'neutral');
+  p.applyTaskProgress(1);
+  p.applyTaskProgress(3); // +2 ticked
+  p.applyTaskProgress(2); // un-tick must not count
+  p.exorcise();
+  const s = p.summary();
+  assert.strictEqual(s.distractionSec, 120);
+  assert.strictEqual(s.focusSec, 30);
+  assert.strictEqual(s.neutralSec, 10);
+  assert.strictEqual(s.peakLevel, 2);
+  assert.strictEqual(s.exorcisms, 1);
+  assert.strictEqual(s.tasksTicked, 2);
+});
+
+test('peak level also tracks manual feeding, and reset clears stats', () => {
+  const p = new Possession();
+  p.feed(100);
+  p.exorcise();
+  assert.strictEqual(p.summary().peakLevel, 10);
+  p.reset();
+  assert.deepStrictEqual(p.summary(), {
+    distractionSec: 0, focusSec: 0, neutralSec: 0, peakLevel: 0, exorcisms: 0, tasksTicked: 0,
+  });
+});

@@ -71,19 +71,30 @@ class Possession {
     this.driftRatio = opts.driftRatio || 0.1; // neutral time heals very slowly
     this.taskDelta = opts.taskDelta || 8;     // % pushed back per Kiro task ticked
     this.lastTasksDone = null;
+    this._resetStats();
   }
+
+  _resetStats() {
+    this.stats = { distractionSec: 0, focusSec: 0, neutralSec: 0, peakLevel: this.level, exorcisms: 0, tasksTicked: 0 };
+  }
+
+  // End-of-session numbers (FR-14). Seconds are real elapsed time, not scaled by demo speed.
+  summary() { return { ...this.stats }; }
 
   get level() { return levelFor(this.possession); }
   get name() { return levelName(this.level); }
 
   _clamp() {
     this.possession = Math.max(0, Math.min(100, this.possession));
+    if (this.stats && this.level > this.stats.peakLevel) this.stats.peakLevel = this.level;
   }
 
   // dtSec: seconds since last tick. cls: 'distraction' | 'focus' | 'neutral'.
   // Returns { levelChanged, from, to }.
   tick(dtSec, cls) {
     const before = this.level;
+    const key = cls === 'distraction' ? 'distractionSec' : cls === 'focus' ? 'focusSec' : 'neutralSec';
+    this.stats[key] += dtSec;
     const perSec = (100 / (this.rampMinutes * 60)) * this.speed;
     if (cls === 'distraction') this.possession += perSec * dtSec;
     else if (cls === 'focus') this.possession -= perSec * this.drainRatio * dtSec;
@@ -100,6 +111,7 @@ class Possession {
     const gained = done - this.lastTasksDone;
     this.lastTasksDone = done;
     if (gained > 0) {
+      this.stats.tasksTicked += gained;
       this.possession -= gained * this.taskDelta;
       this._clamp();
     }
@@ -109,10 +121,11 @@ class Possession {
   // Exorcism ritual completed: release, but not to zero (you earned a retry).
   exorcise(releaseTo = 30) {
     this.possession = Math.min(this.possession, releaseTo);
+    this.stats.exorcisms += 1;
     this._clamp();
   }
 
-  reset() { this.possession = 0; this.lastTasksDone = null; }
+  reset() { this.possession = 0; this.lastTasksDone = null; this._resetStats(); }
 }
 
 // Exorcism requires a real reason and a cooldown, to add friction, not a wall.
