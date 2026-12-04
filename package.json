@@ -21,8 +21,11 @@
       "package.json"
     ],
     "win": {
-      "target": "nsis"
-    }
+      "target": "nsis",
+      "signAndEditExecutable": false,
+      "icon": "assets/icon.ico"
+    },
+    "afterPack": "scripts/set-exe-icon.js"
   },
   "author": "Possession contributors",
   "license": "MIT"
