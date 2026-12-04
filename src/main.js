@@ -141,12 +141,16 @@ function destroyOverlays() {
 
 function showRoom() {
   if (room && !room.isDestroyed()) { room.show(); return; }
+  // Shell mode: a full-screen desktop on the primary display. Not always-on-top, so allowed
+  // apps open above it, and not kiosk-locked: kill switch, tray and the Disarm button all work.
+  const d = screen.getPrimaryDisplay().bounds;
   room = new BrowserWindow({
-    width: 420, height: 540, resizable: false, autoHideMenuBar: true,
-    alwaysOnTop: true, backgroundColor: '#0b0b12', title: 'Focus Room',
+    x: d.x, y: d.y, width: d.width, height: d.height,
+    frame: false, resizable: false, movable: false, skipTaskbar: true,
+    backgroundColor: '#0b0b12',
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true },
   });
-  room.loadFile(path.join(__dirname, 'room.html'));
+  room.loadFile(path.join(__dirname, 'room.html'), { query: { shell: '1' } });
   room.once('ready-to-show', broadcast);
   room.on('closed', () => { room = null; });
 }

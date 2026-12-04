@@ -11,9 +11,17 @@ function clock(ms) {
   return `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, '0')}s left`;
 }
 
+const SHELL = new URLSearchParams(location.search).get('shell') === '1';
+if (SHELL) document.body.classList.add('shell');
+$('disarm').onclick = () => window.possession.disarm();
+
 function render(s) {
   lastState = s;
   if (!s.armed) return;
+  if (SHELL) {
+    $('clock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    $('tbLvl').textContent = `${Math.round(s.possession)}% ${s.levelName}`;
+  }
   $('goal').textContent = s.contract.goal;
   $('fill').style.width = `${s.possession}%`;
   $('lvl').textContent = `${Math.round(s.possession)}% ${s.levelName}`;
