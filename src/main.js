@@ -15,7 +15,9 @@ const native = require('./native');
 const KILL_SWITCH = 'CommandOrControl+Alt+Shift+Q';
 const IDLE_NEUTRAL_SEC = 120;
 const SAFE_OWNERS = ['explorer', 'searchhost', 'searchapp', 'shellexperiencehost',
-  'startmenuexperiencehost', 'taskmgr', 'textinputhost', 'lockapp'];
+  'startmenuexperiencehost', 'taskmgr', 'textinputhost', 'lockapp',
+  // Hosts of many windows or tabs: never touch them.
+  'windowsterminal', 'conhost', 'openconsole', 'applicationframehost', 'systemsettings', 'cmd'];
 
 const WHISPERS = [
   '', 'Psst... that tab again?', 'It is getting cold in here.', 'Did the screen just flicker?',
@@ -254,8 +256,8 @@ function enforce(win, cls) {
     log(`Shoved away: ${win.owner.name}`);
   }
   // 70+: distracting desktop apps (never whole browsers) are asked to close.
-  if (level >= 7 && cls === 'distraction' && !isBrowser(win) && due(`close:${win.owner.processId}`, 30000)) {
-    native.softCloseProcess(win.owner.processId);
+  if (level >= 7 && cls === 'distraction' && !isBrowser(win) && due(`close:${win.id}`, 30000)) {
+    native.softCloseWindow(win.id);
     log(`Banished: ${win.owner.name}`);
   }
   // 90+: anything that is not on the allowed list is minimized.

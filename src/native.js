@@ -77,11 +77,12 @@ function minimizeWindow(hwnd) {
   ps(`Add-Type -Name W -Namespace P -MemberDefinition '[DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h,int c);'; [P.W]::ShowWindow([IntPtr]${id},6) | Out-Null`);
 }
 
-// Politely ask a process to close its main window (never /F).
-function softCloseProcess(pid) {
-  const id = Number(pid);
+// Politely ask ONE window to close (WM_CLOSE, like clicking its X). Never closes the whole
+// process, never forces: the app can still prompt to save, and sibling windows survive.
+function softCloseWindow(hwnd) {
+  const id = Number(hwnd);
   if (!isWin || !Number.isInteger(id) || id <= 0) return;
-  ps(`$p = Get-Process -Id ${id} -ErrorAction SilentlyContinue; if ($p) { [void]$p.CloseMainWindow() }`);
+  ps(`Add-Type -Name C -Namespace P -MemberDefinition '[DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h,uint m,IntPtr w,IntPtr l);'; [P.C]::PostMessage([IntPtr]${id},0x10,[IntPtr]::Zero,[IntPtr]::Zero) | Out-Null`);
 }
 
-module.exports = { startWatcher, stopWatcher, latestWindow, minimizeWindow, softCloseProcess, isWin };
+module.exports = { startWatcher, stopWatcher, latestWindow, minimizeWindow, softCloseWindow, isWin };
