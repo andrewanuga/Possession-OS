@@ -91,6 +91,13 @@
   #log { white-space: pre-wrap; font: 12px/1.7 Consolas, monospace; color: var(--mute); max-height: 190px; overflow:auto; }
   .btns { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:18px; }
 
+  /* Gentle mode and reduced motion: nothing flies or floats, no transitions. */
+  body.gentle .bat, body.gentle .spook { animation:none; display:none; }
+  body.gentle .fill, body.gentle .step { transition:none; }
+  @media (prefers-reduced-motion: reduce) {
+    .bat, .spook { animation:none !important; display:none; }
+    * { transition-duration:.01ms !important; }
+  }
 </style>
 </head>
 <body>
@@ -124,6 +131,9 @@
       <textarea id="allowed"></textarea>
       <label>Optional: Kiro <code>tasks.md</code> - every task you tick pushes the demon back</label>
       <div class="row"><input id="tasks" placeholder=".kiro/specs/your-feature/tasks.md"><button class="ghost" id="browse" style="flex:0 0 110px">Browse</button></div>
+      <label style="display:flex;gap:10px;align-items:center;color:var(--text);margin-top:16px">
+        <input id="gentle" type="checkbox" style="width:auto"> <span><b>Gentle mode</b> <span style="color:var(--mute)">- no flashing or pulsing, fewer ghosts, softer tint. Recommended if you are sensitive to flashing lights.</span></span>
+      </label>
       <button class="big" id="summon">Summon the spirit</button>
       <div class="promise"><b>You are always in control.</b> Possession only runs after you sign. Press <span id="kill">Ctrl+Alt+Shift+Q</span> at any time to end it instantly. It never deletes files, never hides, and only minimizes or politely closes your distractions.</div>
     </div>

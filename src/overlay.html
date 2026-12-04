@@ -31,6 +31,10 @@
             text-shadow: 0 0 40px #f00; animation: pulse 0.9s infinite alternate; }
   #splash.on { display: flex; }
   @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.04); } }
+  .gentle #splash { animation: none; background: rgba(40,0,10,.82); }
+  .gentle #flash { display: none; }
+  .gentle .ghost { opacity: 0; animation-duration: 12s !important; filter: none; }
+  .gentle #splash { text-shadow: none; }
 </style>
 </head>
 <body>

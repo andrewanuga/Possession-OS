@@ -167,6 +167,7 @@ function summon(raw) {
     rampMinutes: Math.max(1, Math.min(120, Number(raw.rampMinutes) || 10)),
     durationMinutes: Math.max(5, Math.min(600, Number(raw.durationMinutes) || 90)),
     tasksPath: String(raw.tasksPath || ''),
+    gentleMode: Boolean(raw.gentleMode),
   };
   saveContract(contract);
   S.contract = contract;

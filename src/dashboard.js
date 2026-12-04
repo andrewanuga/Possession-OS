@@ -17,6 +17,8 @@ function fillForm(s) {
   $('banned').value = (c ? c.banned : s.defaults.banned).join(', ');
   $('allowed').value = (c ? c.allowed : s.defaults.allowed).join(', ');
   $('tasks').value = c ? c.tasksPath : '';
+  $('gentle').checked = c ? !!c.gentleMode : false;
+  document.body.classList.toggle('gentle', $('gentle').checked);
   $('kill').textContent = s.killSwitch;
   formFilled = true;
 }
@@ -70,7 +72,9 @@ $('summon').onclick = () => window.possession.summon({
   banned: $('banned').value,
   allowed: $('allowed').value,
   tasksPath: $('tasks').value,
+  gentleMode: $('gentle').checked,
 });
+$('gentle').addEventListener('change', (e) => document.body.classList.toggle('gentle', e.target.checked));
 $('browse').onclick = async () => { const p = await window.possession.pickTasksFile(); if (p) $('tasks').value = p; };
 $('disarm').onclick = () => window.possession.disarm();
 $('finish').onclick = () => window.possession.finish();
