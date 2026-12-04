@@ -186,7 +186,7 @@
       <article class="callout-box">
         <h3>Requirements</h3>
         <p style="margin-bottom:10px;"><strong>Windows 10 or 11 (x64)</strong> for the takeover effects. Other systems are not supported.</p>
-        <p style="font-size:0.86rem;">Verified on single-display Windows: foreground window detection, minimize at level 6, polite single-window close at level 7, Focus Room shell at level 9, and Disarm. Multi-monitor setups, DPI scaling, notifications, and the global hotkey are not yet verified on every configuration.</p>
+        <p style="font-size:0.86rem;">Verified on single-display Windows: foreground window detection, minimize at level 6, polite single-window close at level 7, Focus Room shell at level 9, and Disarm. Multi-monitor setups, DPI scaling and notifications are not yet verified on every configuration. The Ctrl+Alt+Shift+Q kill switch was verified in the installed app on a single display.</p>
       </article>
 
       <!-- 7. Trust box -->
@@ -242,7 +242,7 @@ npm start</pre>
 const REPO = 'andrewanuga/Possession-OS';                  // "owner/repo" on GitHub; set to 'REPLACE_ME' to use FALLBACK_INSTALLER
 const FALLBACK_INSTALLER = '../downloads/Possession-Setup.exe'; // relative link used until a GitHub Release is live (or set FORCE_LOCAL_INSTALLER = true)
 const FORCE_LOCAL_INSTALLER = false;                       // set true to point directly to ../downloads/Possession-Setup.exe even when REPO is set
-const SHA256 = 'REPLACE_ME';                               // paste real SHA-256 hex digest here once computed; leave 'REPLACE_ME' until then
+const SHA256 = '5cdeeb3510cba0c1c321cfba892776f49bb4c0d5e76c3c4125075594c41df74d';                             // paste real SHA-256 hex digest here once computed; leave 'REPLACE_ME' until then
 // -------------------------------------
 
 const $ = (id) => document.getElementById(id);

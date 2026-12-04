@@ -75,6 +75,8 @@ Tips: record at 1080p, mic close, no music unless it is royalty-free. Do one dry
 ---
 
 ## 5. Risks to check before you submit
-- The Windows-only parts (foreground-window watcher, minimize, close) were not tested on real Windows when this pack was written. Test them first.
-- The effect on multiple monitors and display scaling is untested.
+- Tested on real Windows 11 with a single display: foreground-window watcher, minimize, polite single-window close, the Focus Room shell, Disarm, the Ctrl+Alt+Shift+Q hotkey, silent install and uninstall of the unsigned installer. Tools used: the real app driven over its debug port, plus Windows PowerShell.
+- Multiple monitors, display scaling and system notifications are untested. Say so if asked.
+- Possession is a desktop app on top of Windows, not a bootable operating system. Do not claim otherwise.
+- Section 3 (How we used Kiro) still has placeholders: only the owner can say what Kiro actually did. Fill it in honestly before submitting.
 - Antivirus may flag an unsigned installer. Mention "unsigned build" on the Release page and offer `npm install && npm start` as the fallback.

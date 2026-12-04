@@ -137,6 +137,7 @@ State shape sent to renderers: `{ armed, contract, possession, level, levelName,
 - ✅ Windows installer builds locally (`dist/Possession Setup 0.1.0.exe`, unsigned, default icon; needed `signAndEditExecutable: false` because Windows blocked symlinks without Developer Mode). Packaged app launches. The Setup.exe itself was not run.
 - ✅ Dashboard restyled with a Halloween theme (screenshots checked in a plain Electron window). Installer rebuilt and run silently (`/S`) on the dev PC: installs per-user to `%LOCALAPPDATA%/Programs/possession` with a Start Menu shortcut, and the installed app launches and loads the UI.
 - ✅ Hotkey `Ctrl+Alt+Shift+Q` verified in the installed app (summon, SendKeys, disarmed, overlays closed). Silent uninstall verified (files and shortcut removed, empty folder left, saved contract kept), then reinstalled. Only one display on the dev PC, so multi-monitor is still untested. Not tested: installer UI mode.
+- ✅ App icon: ghost icon drawn in code (`scripts/make-icon.js`), used for the window, the installer and `Possession.exe` (embedded by `scripts/set-exe-icon.js`, which needs electron-builder's cached rcedit; skips if missing). Verified by extracting the icon from the installed exe on the dev PC. Taskbar and tray icons not eyeballed.
 - ⬜ Demo video.
 
 ## 12. Work plan for tonight (agents)

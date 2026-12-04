@@ -4,7 +4,10 @@
 
 A consensual focus tool for Windows, built for Kiroween. While you are on distractions (YouTube, Netflix, social media, anything you list), a possession meter climbs from 0 to 100% and your PC is haunted in escalating steps. Time in your allowed apps pushes the spirit back. If you use Kiro, every task you tick in your spec's `tasks.md` pushes it back too.
 
-## Run it (Windows)
+## Install (Windows 10 or 11)
+Download `Possession Setup 0.1.0.exe` from the [latest GitHub Release](https://github.com/andrewanuga/Possession-OS/releases/latest) and run it. The build is **unsigned**, so Windows SmartScreen may warn you: choose *More info*, then *Run anyway*. It installs for your user and can be removed from Windows Settings > Apps.
+
+## Run it from source (Windows)
 
 ```
 npm install
@@ -50,6 +53,8 @@ The `site/` folder is a landing page with a playable browser simulation of the l
 Specs, steering and a test hook live in `.kiro/`. See `.kiro/specs/possession/` for requirements, design and tasks.
 
 ## Known limits
+- Possession is a desktop app that sits on top of Windows. It is not a bootable operating system.
+- Tested on one Windows 11 PC with one display: window detection, minimize (60%), polite single-window close (70%), the full-screen Focus Room shell (90%), Disarm, the kill-switch hotkey, install and uninstall. Multiple monitors, display scaling and system notifications are not verified.
 - Takeover effects are Windows-only. On other systems the app runs for demos (use "Feed the ghost").
 - Browsers are minimized, not closed per tab. A browser-extension companion is on the roadmap.
 - The app does not read page content, only the foreground window's title and app name, and nothing leaves the machine.
