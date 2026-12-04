@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Focus room</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background: radial-gradient(circle at 50% 0%, #2a0f1a, #0b0b12 60%); color:#e8e6f5;
+         font: 14px/1.5 'Segoe UI', system-ui, sans-serif; padding: 18px; height:100vh; overflow:auto; user-select:none; }
+  h1 { font: 700 22px 'Cinzel','Palatino Linotype',Georgia,serif; letter-spacing:.14em; margin:0; color:#ff4d5e; letter-spacing:.04em; }
+  .sub { color:#8f8da8; font-size:12px; margin-bottom:12px; }
+  .goal { font: italic 20px Georgia, serif; text-shadow: 0 0 16px rgba(139,92,246,.5); margin: 10px 0 14px; }
+  .bar { height: 14px; background:#14141f; border:1px solid #26263a; border-radius: 8px; overflow:hidden; }
+  .bar i { display:block; height:100%; width:0; box-shadow:0 0 18px rgba(244,63,94,.55); background: linear-gradient(90deg,#8b5cf6,#c026d3 60%,#f43f5e); transition: width .8s; }
+  .row { display:flex; justify-content:space-between; font-size:12px; color:#8f8da8; margin:6px 0 14px; }
+  .box { background:#14141f; border:1px solid #26263a; border-radius:10px; padding:12px; margin-bottom:12px; }
+  .box b { color:#e8e6f5; }
+  .chips span { display:inline-block; background:#10321f; color:#3ddc97; border-radius:999px; padding:1px 9px; margin:2px 2px 0 0; font-size:12px; }
+  button { width:100%; background:#8b6cff; color:#fff; border:0; border-radius:9px; padding:10px; font-weight:600; font-size:14px; font-family:inherit; cursor:pointer; margin-top:8px; }
+  button.ghost { background:transparent; border:1px solid #26263a; }
+  button:disabled { opacity:.4; cursor:not-allowed; }
+  textarea { width:100%; min-height:70px; background:#0d0d17; color:#e8e6f5; border:1px solid #26263a; border-radius:8px; padding:8px; font:inherit; user-select:text; }
+  .hidden { display:none; } .msg { color:#ff8a96; font-size:12px; min-height:16px; }
+</style>
+</head>
+<body>
+<h1>FOCUS ROOM</h1>
+<div class="sub">The spirit has taken over. Only your allowed work survives here.</div>
+<div class="goal" id="goal"></div>
+<div class="bar"><i id="fill"></i></div>
+<div class="row"><span id="lvl"></span><span id="left"></span></div>
+
+<div class="box" id="kiroBox"><b>Kiro tasks</b> <span id="kiro"></span></div>
+<div class="box"><b>Allowed here</b><div class="chips" id="allowed"></div></div>
+
+<button id="finish">I finished my work</button>
+<button class="ghost" id="exo">Perform an exorcism (leave early)</button>
+
+<div class="box hidden" id="ritual" style="margin-top:12px">
+  <b>The ritual.</b> Write honestly why you need to stop (30+ characters), then wait out the timer.
+  <textarea id="reason" placeholder="I am stopping because..."></textarea>
+  <div class="msg" id="msg"></div>
+  <button id="confirm" disabled>Waiting...</button>
+</div>
+<script src="room.js"></script>
+</body>
+</html>
