@@ -31,6 +31,8 @@ Run the tests with `npm test`. Build an installer with `npm run dist`.
 | 90 | Everything not allowed is minimized, the Focus Room opens |
 | 100 | Full-screen "Full Possession" splash |
 
+Live site and download page: https://possession-os.vercel.app/ (download: https://possession-os.vercel.app/download/).
+
 ## Try it without installing
 The `site/` folder is a landing page with a playable browser simulation of the ladder. Open `site/index.html` locally or deploy it with GitHub Pages (`.github/workflows/pages.yml`).
 
