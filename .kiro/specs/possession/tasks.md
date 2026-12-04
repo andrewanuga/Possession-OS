@@ -1,0 +1,26 @@
+# Implementation plan: Possession
+
+- [x] 1. Possession engine
+  - [x] 1.1 Levels, classification and the `Possession` class (Requirements 2, 3)
+  - [x] 1.2 Exorcism validation (Requirement 4.4)
+  - [x] 1.3 Unit tests for the engine
+- [x] 2. Kiro tasks.md integration
+  - [x] 2.1 Checkbox parser with tests (Requirement 5.1)
+  - [x] 2.2 Progress pushes the demon back and finishes the contract (Requirements 5.2, 5.3)
+- [x] 3. Windows adapters
+  - [x] 3.1 Persistent PowerShell foreground-window watcher
+  - [x] 3.2 Minimize by HWND and soft close by PID
+- [x] 4. App shell
+  - [x] 4.1 Main loop, state, IPC, tray, kill-switch shortcut (Requirement 4)
+  - [x] 4.2 Overlay haunting layer per display (Requirement 3.2, 3.6)
+  - [x] 4.3 Dashboard with contract form, meter, ladder and log (Requirements 1, 6)
+  - [x] 4.4 Focus Room with exorcism ritual (Requirements 3.5, 4.4)
+  - [x] 4.5 Gentle mode, and overlay thresholds aligned with the ladder (Requirement 7)
+- [ ] 5. Verify on real Windows
+  - [ ] 5.1 Foreground-window watcher reports the right app and title
+  - [ ] 5.2 Distracting window is minimized at 60%, desktop app asked to close at 70%
+  - [ ] 5.3 Kill switch works at 100%
+- [ ] 6. Polish
+  - [ ] 6.1 Sound effects for whispers and the splash
+  - [ ] 6.2 Browser-extension companion to block individual tabs instead of minimizing the window
+  - [ ] 6.3 Weekly "haunting report" of where your time went
