@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Run engine tests on save",
+  "description": "When engine, tasks parser or tests change, run npm test and fix any failure.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/engine.js", "src/tasks.js", "test/*.test.js"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "The possession engine or its tests changed. Run `npm test`. If anything fails, fix the code (or the test if the requirement changed), explain the fix in one sentence, and re-run until green."
+  }
+}
