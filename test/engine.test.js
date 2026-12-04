@@ -121,3 +121,12 @@ test('peak level also tracks manual feeding, and reset clears stats', () => {
     distractionSec: 0, focusSec: 0, neutralSec: 0, peakLevel: 0, exorcisms: 0, tasksTicked: 0,
   });
 });
+
+test('soundFor picks a cue per level change and respects mute (FR-15)', () => {
+  const { soundFor } = require('../src/sound');
+  assert.strictEqual(soundFor(2, 3, false), 'whisper');
+  assert.strictEqual(soundFor(8, 9, false), 'toll');
+  assert.strictEqual(soundFor(5, 4, false), 'chime');
+  assert.strictEqual(soundFor(3, 3, false), null);
+  assert.strictEqual(soundFor(2, 3, true), null);
+});
